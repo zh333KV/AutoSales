@@ -1,4 +1,4 @@
-# Car marketplace 🚗
+# Car classifieds board 🚗
 
 A web application for buying and selling cars. Users can create vehicle listings with photos and specifications, browse available offers, search by parameters, and manage their own listings.
 
@@ -111,22 +111,6 @@ GET  /ads/search          Search listings
 
 ---
 
-## 🗄️ Database
-
-PostgreSQL 16 is used as the primary database.
-
-The application connects to PostgreSQL through environment variables:
-
-```properties
-spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/autosales_DB}
-spring.datasource.username=${DB_USERNAME:postgres}
-spring.datasource.password=${DB_PASSWORD:change_me}
-```
-
-When running inside Docker, the application connects to the PostgreSQL service through the Docker network.
-
----
-
 ## 🐳 Running with Docker
 
 ### Requirements
@@ -164,18 +148,9 @@ The Compose configuration uses PostgreSQL 16, waits for the database healthcheck
 
 ---
 
-## 📁 Uploaded Images
+## 📁 Why there is no .env file
 
-Uploaded images are stored outside the Git source tree at runtime.
-
-When using Docker Compose, the application stores uploads in a persistent Docker volume:
-
-```yaml
-volumes:
-  - uploads_data:/app/uploads
-```
-
-This keeps user-uploaded files separate from the application source code and allows the container to be recreated without losing uploaded images.
+This project uses a fixed local PostgreSQL configuration for simplicity and reproducibility. The credentials are intentionally non-sensitive (postgres / password) and are used only for the local Docker environment, so an additional .env file is unnecessary for this project.
 
 ---
 
