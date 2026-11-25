@@ -42,7 +42,6 @@ public class Ad {
         if (images == null || images.isEmpty()) {
             return null;
         }
-
         return images.get(0).getFilePath();
     }
 

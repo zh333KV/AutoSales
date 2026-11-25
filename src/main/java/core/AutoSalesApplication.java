@@ -9,3 +9,4 @@ public class AutoSalesApplication {
         SpringApplication.run(AutoSalesApplication.class, args);
     }
 }
+
