@@ -9,7 +9,7 @@
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.2.0</version>
     </parent>
-    <groupId>io.github.zh333kv</groupId>
+    <groupId>com.github.zh333kv.autosales</groupId>
     <artifactId>autosales</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>AutoSales</name>

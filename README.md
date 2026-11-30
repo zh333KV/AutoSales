@@ -61,13 +61,12 @@ The project uses Spring Boot 4.0.6 and Java 17.
 The application follows a layered Spring architecture:
 
 ```text
-src/main/java/core/
+src/main/java/com.github.zh333kv.autosales/
 ├── config/
 ├── controller/
 ├── dto/
 ├── entity/
 ├── repository/
-├── security/
 ├── service/
 │   └── impl/
 └── AutoSalesApplication.java
@@ -122,8 +121,8 @@ Make sure you have installed:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/zh333KV/car-marketplace.git
-cd car-marketplace
+git clone https://github.com/zh333KV/AutoSales.git
+cd AutoSales
 ```
 
 ### 2. Start the application
