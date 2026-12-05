@@ -1,7 +1,5 @@
 package com.github.zh333kv.autosales.service.impl;
-
 import com.github.zh333kv.autosales.dto.RegisterRequest;
-import com.github.zh333kv.autosales.entity.Role;
 import com.github.zh333kv.autosales.entity.User;
 import com.github.zh333kv.autosales.repository.UserRepository;
 import com.github.zh333kv.autosales.service.AuthService;
@@ -14,7 +12,6 @@ import org.springframework.stereotype.Service;
 public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-
     @Override
     public User register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -26,7 +23,6 @@ public class AuthServiceImpl implements AuthService {
         user.setFirstName(request.getFirstName());
         user.setPhone(request.getPhone());
         user.setCity(request.getCity());
-        user.setRole(Role.USER);
         user.setEnabled(true);
         return userRepository.save(user);
     }

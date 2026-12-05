@@ -2,11 +2,14 @@ package com.github.zh333kv.autosales.controller;
 import com.github.zh333kv.autosales.dto.AdCreateRequest;
 import com.github.zh333kv.autosales.entity.Ad;
 import com.github.zh333kv.autosales.entity.User;
+import com.github.zh333kv.autosales.exceptions.GlobalUserAdvice;
 import com.github.zh333kv.autosales.service.AdService;
 import com.github.zh333kv.autosales.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -31,9 +34,8 @@ public class AdController {
         return "ads/list";
     }
     @GetMapping("/ads/{id}")
-    public String adDetails(@PathVariable Long id, Model model, Authentication authentication) {
+    public String adDetails(@AuthenticationPrincipal User currentUser, @PathVariable Long id, Model model, Authentication authentication) {
         Ad ad = adService.findById(id);
-        User currentUser = resolveCurrentUser(authentication);
         model.addAttribute("ad", ad);
         model.addAttribute("canEdit", adService.canUserEdit(ad, currentUser));
         return "ads/detail";
@@ -104,12 +106,5 @@ public class AdController {
         model.addAttribute("seller", user);
         model.addAttribute("sellerAds", adService.findByAuthorId(id));
         return "users/profile";
-    }
-
-    private User resolveCurrentUser(Authentication authentication) {
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return null;
-        }
-        return userService.getByEmail(authentication.getName());
     }
 }

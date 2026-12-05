@@ -1,13 +1,12 @@
 package com.github.zh333kv.autosales.entity;
-
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
-
 @Entity
 @Table(name = "ads")
 @Getter
@@ -26,8 +25,6 @@ public class Ad {
     private String city;
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
-    @Column(nullable = false)
-    private boolean active = true;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "author_id", nullable = false)
     private User author;
@@ -44,5 +41,11 @@ public class Ad {
         }
         return images.get(0).getFilePath();
     }
-
+    @Transient
+    public String getPostedAgo() {
+        long days = ChronoUnit.DAYS.between(createdAt.toLocalDate(), LocalDate.now());
+        if (days == 0) return "Сегодня";
+        if (days == 1) return "Вчера";
+        return days + " дн. назад";
+    }
 }

@@ -1,9 +1,9 @@
 package com.github.zh333kv.autosales.service.impl;
-
 import com.github.zh333kv.autosales.dto.AdCreateRequest;
 import com.github.zh333kv.autosales.entity.Ad;
 import com.github.zh333kv.autosales.entity.AdImage;
 import com.github.zh333kv.autosales.entity.User;
+import com.github.zh333kv.autosales.exceptions.NotFoundException;
 import com.github.zh333kv.autosales.repository.AdRepository;
 import com.github.zh333kv.autosales.service.AdService;
 import com.github.zh333kv.autosales.service.FileStorageService;
@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -29,7 +30,6 @@ public class AdServiceImpl implements AdService {
         ad.setPrice(request.getPrice());
         ad.setCity(request.getCity());
         ad.setAuthor(author);
-        ad.setActive(true);
         saveImages(request, ad);
         return adRepository.save(ad);
     }
@@ -39,27 +39,11 @@ public class AdServiceImpl implements AdService {
     }
     @Override
     public Ad findById(Long id) {
-        return adRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Объявление не найдено"));
+        return adRepository.findById(id).orElseThrow(() -> new NotFoundException("Объявление не найдено"));
     }
     @Override
     public List<Ad> search(String query, String city) {
-        boolean hasQuery = query != null && !query.isBlank();
-        boolean hasCity = city != null && !city.isBlank();
-        if (hasQuery && hasCity) {
-            return sortByCreatedAtDesc(adRepository.findByCityIgnoreCaseAndTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
-                    city,
-                    query,
-                    query
-            ));
-        }
-        if (hasCity) {
-            return sortByCreatedAtDesc(adRepository.findByCityIgnoreCase(city));
-        }
-        if (hasQuery) {
-            return sortByCreatedAtDesc(adRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query));
-        }
-        return sortByCreatedAtDesc(adRepository.findAll());
+        return adRepository.search(likePattern(query), likePattern(city));
     }
     @Override
     public List<Ad> findByAuthorId(Long authorId) {
@@ -133,6 +117,12 @@ public class AdServiceImpl implements AdService {
         for (AdImage image : ad.getImages()) {
             fileStorageService.delete(image.getFileName());
         }
+    }
+    private String likePattern(String value) {
+        if (value == null || value.isBlank()) {
+            return "%";
+        }
+        return "%" + value.trim().toLowerCase() + "%";
     }
     private List<Ad> sortByCreatedAtDesc(List<Ad> ads) {
         return ads.stream()

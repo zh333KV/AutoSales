@@ -1,5 +1,4 @@
-package com.github.zh333kv.autosales.service.impl;
-
+package com.github.zh333kv.autosales.security;
 import com.github.zh333kv.autosales.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

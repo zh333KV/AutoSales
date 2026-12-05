@@ -1,8 +1,6 @@
 package com.github.zh333kv.autosales.entity;
-
 import jakarta.persistence.*;
 import lombok.*;
-
 @Entity
 @Table(name = "ad_images")
 @Getter

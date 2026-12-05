@@ -28,7 +28,7 @@ A web application for buying and selling cars. Users can create vehicle listings
 
 ### Backend
 
-* **Java 17**
+* **Java 21**
 * **Spring Boot 4**
 * **Spring MVC**
 * **Spring Security**
@@ -52,7 +52,7 @@ A web application for buying and selling cars. Users can create vehicle listings
 * **Maven**
 * **Docker Compose**
 
-The project uses Spring Boot 4.0.6 and Java 17.
+The project uses Spring Boot 4.2.0 and Java 21.
 
 ---
 
@@ -66,7 +66,9 @@ src/main/java/com.github.zh333kv.autosales/
 ├── controller/
 ├── dto/
 ├── entity/
+├── exceptions/
 ├── repository/
+├── security/
 ├── service/
 │   └── impl/
 └── AutoSalesApplication.java

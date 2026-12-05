@@ -30,6 +30,7 @@
                     <p class="meta" th:if="${ad.author != null and ad.author.phone != null and !#strings.isEmpty(ad.author.phone)}">
                         Телефон: <span th:text="${ad.author.phone}"></span>
                     </p>
+                    <span class="meta" th:text="${ad.postedAgo}">Сегодня</span>
                 </div>
             </article>
         </div>
