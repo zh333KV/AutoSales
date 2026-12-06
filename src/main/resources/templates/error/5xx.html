@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка сервера</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <section class="panel">
+        <h1 class="page-title" th:text="${status}">500</h1>
+        <p class="meta" style="margin-bottom:10px" th:text="${message}">Ошибка сервера.</p>
+        <a class="btn btn-primary" th:href="@{/}">На главную</a>
+    </section>
+</main>
+</body>
+</html>

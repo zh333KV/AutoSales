@@ -23,6 +23,7 @@ public class SecurityConfig {
                     "/users/**",
                     "/css/**",
                     "/js/**",
+                    "/error/**",
                     "/favicon.ico",
                     "/uploads/**",
                     "/ads",

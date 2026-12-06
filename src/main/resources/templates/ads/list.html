@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,6 +35,7 @@
                         Телефон: <span th:text="${ad.author.phone}"></span>
                     </p>
                     <p class="meta" th:text="${#strings.abbreviate(ad.description, 100)}"></p>
+                    <span class="meta" th:text="${ad.postedAgo}">Сегодня</span>
                 </div>
             </article>
         </div>
