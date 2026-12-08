@@ -2,12 +2,10 @@ package com.github.zh333kv.autosales.controller;
 import com.github.zh333kv.autosales.dto.AdCreateRequest;
 import com.github.zh333kv.autosales.entity.Ad;
 import com.github.zh333kv.autosales.entity.User;
-import com.github.zh333kv.autosales.exceptions.GlobalUserAdvice;
 import com.github.zh333kv.autosales.service.AdService;
 import com.github.zh333kv.autosales.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -22,7 +20,6 @@ import java.util.List;
 public class AdController {
     private final AdService adService;
     private final UserService userService;
-
     @GetMapping
     public String home(Model model) {
         model.addAttribute("ads", adService.findAll());

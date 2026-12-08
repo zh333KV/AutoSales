@@ -1,4 +1,4 @@
-package com.github.zh333kv.autosales.exceptions;
+package com.github.zh333kv.autosales.advice;
 import com.github.zh333kv.autosales.entity.User;
 import com.github.zh333kv.autosales.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 @ControllerAdvice
 @RequiredArgsConstructor
-public class GlobalUserAdvice {
+public class CurrentUserAdvice {
     private final UserService userService;
     @ModelAttribute("currentUser")
     public User currentUser(Authentication authentication) {
